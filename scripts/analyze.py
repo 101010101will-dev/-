@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import os
 import re
 
-# ==================== 配置部分（根据你的Excel修改！） ====================
 # 利润表科目
 INCOME_REVENUE = '一、营业总收入(元)'          # 营业收入
 INCOME_COST = '其中：营业成本(元)'              # 营业成本
@@ -16,9 +15,8 @@ BALANCE_EQUITY = '归属于母公司所有者权益合计(元)'  # 股东权益�
 BALANCE_EQUITY_ALT = '股东权益合计(元)'          # 备选
 
 # 现金流量表科目
-CASH_OPERATING = '*经营活动产生的现金流量净额(元)'  # 经营现金流（注意可能没有*号）
+CASH_OPERATING = '*经营活动产生的现金流量净额(元)'  # 经营现金流
 CASH_CAPEX = '购建固定资产、无形资产和其他长期资产支付的现金(元)'  # 资本支出
-# ====================================================================
 
 def extract_year(col_name):
     """从 '2024年报' 提取年份"""
@@ -37,12 +35,12 @@ def read_company_data(company_code, abbr, base_dir):
     df_balance = pd.read_excel(balance_file, header=0)
     df_balance = df_balance.set_index(df_balance.columns[0])
 
-    # 现金流量表（可能是 .xls 格式，需要指定引擎）
+    # 现金流量表
     cash_file = os.path.join(base_dir, 'data', f'{company_code}_{abbr}-现金流量表_年报.xlsx')  # 后缀改成 .xlsx
     df_cash = pd.read_excel(cash_file, header=0)  # 去掉 engine='xlrd'，pandas 会自动用 openpyxl 读取
     df_cash = df_cash.set_index(df_cash.columns[0])
 
-    # 获取年份列（假设三张表列名一致）
+    # 获取年份列
     year_cols = [col for col in df_income.columns if '年报' in str(col)]
     years = [extract_year(col) for col in year_cols]
 
